@@ -1,6 +1,6 @@
-# OliviaClaudeClient - SwiftUI App
+# 排队管理系统 - SwiftUI App
 
-macOS desktop app that communicates with the FastAPI backend.
+macOS 店员排队管理界面，与 FastAPI 后端通信。
 
 ## Commands
 - Build: `swift build`
@@ -12,16 +12,20 @@ macOS desktop app that communicates with the FastAPI backend.
 - Entry point: Sources/OliviaClaudeApp.swift
 - Main view: Sources/ContentView.swift
 - Data models: Sources/Models.swift
+- Queue table: Sources/QueueTable.swift
 - Uses async/await with URLSession
 - Targets macOS 14+
+
+## 功能
+- 显示当前叫号（大号码显示）
+- 队列列表（号码、姓名、状态）
+- 操作按钮：叫号、完成服务、跳过
+- 等待人数统计
 
 ## API Integration
 - Backend runs at http://localhost:8000
 - Health check: GET /health
-- Sample data: GET /items (returns list of items)
-
-## Adding Features
-1. Create new SwiftUI views in Sources/
-2. Add new async functions for API calls in views or a dedicated APIClient
-2. Use `URLSession.shared.data(from:)` for GET requests
-3. Use `URLSession.shared.data(for:)` for POST/PUT with URLRequest
+- Queue list: GET /queue/list
+- Call next: POST /queue/call-next
+- Complete service: PATCH /queue/{id}/complete
+- Skip: PATCH /queue/{id}/skip
